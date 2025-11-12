@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Eventos</title>
+</head>
+<body>
+    <h1>Eventos registrados</h1>
+
+    {# Mensaje según grupo, si pasas estas variables en tu vista #}
+    {% if is_asistente %}
+        <p>Como asistente, solo puedes ver los eventos en los que estás registrado.</p>
+    {% elif is_organizador %}
+        <p>Como organizador, puedes crear y editar tus propios eventos, pero no eliminarlos.</p>
+    {% elif is_admin %}
+        <p>Como administrador, tienes acceso total para gestionar eventos.</p>
+    {% endif %}
+
+    {# Botón para crear evento solo si tiene permiso #}
+    {% if perms.eventos.add_event %}
+        <a href="{% url 'event_create' %}">Crear nuevo evento</a>
+    {% endif %}
+
+    <ul>
+        {% for event in events %}
+            <li>
+                <strong>{{ event.title }}</strong><br>
+                Fecha: {{ event.date|date:"d/m/Y" }}<br>
+                {{ event.description|truncatewords:15 }}<br>
+                <a href="{% url 'event_detail' event.pk %}">Ver detalle</a>
+                
+                {# Enlace para borrar solo si tiene permiso #}
+                {% if perms.eventos.delete_event %}
+                    | <a href="{% url 'event_delete' event.pk %}">Borrar</a>
+                {% endif %}
+                
+                {# Enlace para editar, solo si tiene permiso #}
+                {% if perms.eventos.change_event %}
+                    | <a href="{% url 'event_edit' event.pk %}">Editar</a>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No hay eventos registrados.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

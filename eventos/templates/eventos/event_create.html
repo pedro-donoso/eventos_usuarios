@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crear Evento</title>
+</head>
+<body>
+    <h1>Crear Nuevo Evento</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+
+    <a href="{% url 'event_list' %}">Volver a la lista de eventos</a>
+</body>
+</html>

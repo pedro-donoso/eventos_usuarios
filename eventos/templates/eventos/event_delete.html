@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Borrar Evento</title>
+</head>
+<body>
+    <h1>¿Seguro que deseas borrar este evento?</h1>
+    <p>Título: {{ object.title }}</p>
+    <p>Fecha: {{ object.date|date:"d/m/Y" }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmar borrado</button>
+        <a href="{% url 'event_detail' object.pk %}">Cancelar</a>
+    </form>
+</body>
+</html>

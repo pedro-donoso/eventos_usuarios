@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detalle del Evento</title>
+</head>
+<body>
+    <h1>{{ object.title }}</h1>
+    <p>{{ object.description }}</p>
+    <p>Fecha: {{ object.date|date:"d/m/Y" }}</p>
+    <p>Privado: {{ object.is_private|yesno:"Sí,No" }}</p>
+    <p>Dueño: {{ object.owner.username }}</p>
+    {% if object.attendees.exists %}
+        <p>Asistentes:</p>
+        <ul>
+            {% for asistente in object.attendees.all %}
+                <li>{{ asistente.username }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay asistentes registrados para este evento.</p>
+    {% endif %}
+
+    {% if perms.eventos.delete_event %}
+    <a href="{% url 'event_delete' object.pk %}">Borrar este evento</a>
+    {% endif %}
+
+
+    <a href="{% url 'event_list' %}">Volver a la lista de eventos</a>
+</body>
+</html>
